@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="36"
+    android:viewportHeight="36">
+
+    <!-- Umbrella Shadow -->
+    <path
+        android:fillColor="#30000000"
+        android:pathData="M18,3 A15,15 0 1,1 18,33 A15,15 0 1,1 18,3 Z" />
+
+    <!-- Canopy Segments (Pink, Turquoise, Yellow, White) -->
+    <path
+        android:fillColor="#FF758F"
+        android:pathData="M18,18 L18,3 A15,15 0 0,1 28.6,7.4 Z" />
+    <path
+        android:fillColor="#00A896"
+        android:pathData="M18,18 L28.6,7.4 A15,15 0 0,1 33,18 Z" />
+    <path
+        android:fillColor="#FFD166"
+        android:pathData="M18,18 L33,18 A15,15 0 0,1 28.6,28.6 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M18,18 L28.6,28.6 A15,15 0 0,1 18,33 Z" />
+    <path
+        android:fillColor="#FF758F"
+        android:pathData="M18,18 L18,33 A15,15 0 0,1 7.4,28.6 Z" />
+    <path
+        android:fillColor="#00A896"
+        android:pathData="M18,18 L7.4,28.6 A15,15 0 0,1 3,18 Z" />
+    <path
+        android:fillColor="#FFD166"
+        android:pathData="M18,18 L3,18 A15,15 0 0,1 7.4,7.4 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M18,18 L7.4,7.4 A15,15 0 0,1 18,3 Z" />
+
+    <!-- Center Top Cap -->
+    <path
+        android:fillColor="#028090"
+        android:pathData="M18,14 A4,4 0 1,1 18,22 A4,4 0 1,1 18,14 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M18,16 A2,2 0 1,1 18,20 A2,2 0 1,1 18,16 Z" />
+</vector>

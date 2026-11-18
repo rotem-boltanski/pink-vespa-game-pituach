@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="100dp"
+    android:viewportWidth="60"
+    android:viewportHeight="100">
+
+    <!-- Shadow -->
+    <path
+        android:fillColor="#30000000"
+        android:pathData="M8,4 L52,4 A6,6 0 0,1 58,10 L58,90 A6,6 0 0,1 52,96 L8,96 A6,6 0 0,1 2,90 L2,10 A6,6 0 0,1 8,4 Z" />
+
+    <!-- Wheels -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M2,14 L8,14 L8,32 L2,32 Z M52,14 L58,14 L58,32 L52,32 Z M2,68 L8,68 L8,86 L2,86 Z M52,68 L58,68 L58,86 L52,86 Z" />
+
+    <!-- Main Body -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M10,18 C10,10 18,6 30,6 C42,6 50,10 50,18 L50,82 C50,90 42,94 30,94 C18,94 10,90 10,82 Z" />
+
+    <!-- Roof -->
+    <path
+        android:fillColor="#1D4ED8"
+        android:pathData="M16,36 L44,36 L46,64 L14,64 Z" />
+
+    <!-- Windshield Front -->
+    <path
+        android:fillColor="#93C5FD"
+        android:pathData="M16,28 C16,24 22,22 30,22 C38,22 44,24 44,28 L43,34 L17,34 Z" />
+
+    <!-- Windshield Rear -->
+    <path
+        android:fillColor="#93C5FD"
+        android:pathData="M18,66 L42,66 L44,70 C44,74 38,76 30,76 C22,76 16,74 16,70 Z" />
+
+    <!-- Headlights -->
+    <path
+        android:fillColor="#FDE047"
+        android:pathData="M12,8 L20,8 L20,12 L12,12 Z M40,8 L48,8 L48,12 L40,12 Z" />
+
+    <!-- Taillights -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M12,88 L20,88 L20,91 L12,91 Z M40,88 L48,88 L48,91 L40,91 Z" />
+</vector>

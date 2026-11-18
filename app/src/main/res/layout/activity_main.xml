@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#03045E"
+    android:layoutDirection="ltr"
+    tools:context=".MainActivity">
+
+    <!-- Top Bar: Beach Resort Card Header for Hearts -->
+    <LinearLayout
+        android:id="@+id/headerLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/header_bg"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/heart1"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="@string/cd_heart1"
+            app:srcCompat="@drawable/heart" />
+
+        <ImageView
+            android:id="@+id/heart2"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="@string/cd_heart2"
+            app:srcCompat="@drawable/heart" />
+
+        <ImageView
+            android:id="@+id/heart3"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:contentDescription="@string/cd_heart3"
+            app:srcCompat="@drawable/heart" />
+    </LinearLayout>
+
+    <!-- Prominent Sea & Beach Coastal Zone (Left Side) -->
+    <FrameLayout
+        android:id="@+id/seaBeachSection"
+        android:layout_width="84dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_sea_beach"
+        app:layout_constraintBottom_toTopOf="@id/controlsLayout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerLayout">
+
+        <!-- Beach Umbrella 1 (Upper Beach) -->
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="32dp"
+            android:layout_marginEnd="6dp"
+            android:contentDescription="@string/cd_umbrella"
+            app:srcCompat="@drawable/ic_beach_umbrella" />
+
+        <!-- Seashell 1 (Mid Beach Sand) -->
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="120dp"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="@string/cd_seashell"
+            app:srcCompat="@drawable/ic_seashell" />
+
+        <!-- Beach Umbrella 2 (Lower Beach) -->
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="220dp"
+            android:layout_marginEnd="4dp"
+            android:contentDescription="@string/cd_umbrella"
+            app:srcCompat="@drawable/ic_beach_umbrella" />
+
+        <!-- Seashell 2 (Lower Sand Edge) -->
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="310dp"
+            android:layout_marginEnd="10dp"
+            android:contentDescription="@string/cd_seashell"
+            app:srcCompat="@drawable/ic_seashell" />
+    </FrameLayout>
+
+    <!-- Right Coastal Sand Margin -->
+    <FrameLayout
+        android:id="@+id/sandRight"
+        android:layout_width="20dp"
+        android:layout_height="0dp"
+        android:background="#E6C280"
+        app:layout_constraintBottom_toTopOf="@id/controlsLayout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerLayout">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="32dp"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="60dp"
+            android:contentDescription="@string/cd_decor_palm"
+            app:srcCompat="@drawable/ic_decor_palm" />
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="32dp"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="200dp"
+            android:contentDescription="@string/cd_decor_palm"
+            app:srcCompat="@drawable/ic_decor_palm" />
+    </FrameLayout>
+
+    <!-- Playable Road Area (Center Coast Highway) -->
+    <FrameLayout
+        android:id="@+id/roadContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="12dp"
+        android:background="#22252A"
+        app:layout_constraintBottom_toTopOf="@id/controlsLayout"
+        app:layout_constraintEnd_toStartOf="@id/sandRight"
+        app:layout_constraintStart_toEndOf="@id/seaBeachSection"
+        app:layout_constraintTop_toBottomOf="@id/headerLayout">
+
+        <!-- Road Border Yellow Line Left -->
+        <View
+            android:layout_width="4dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="start"
+            android:background="#FFD166" />
+
+        <!-- Road Border Yellow Line Right -->
+        <View
+            android:layout_width="4dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="end"
+            android:background="#FFD166" />
+
+        <!-- Lane Divider 1 -->
+        <View
+            android:id="@+id/laneDivider1"
+            android:layout_width="2dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/lane_divider"
+            android:layerType="software" />
+
+        <!-- Lane Divider 2 -->
+        <View
+            android:id="@+id/laneDivider2"
+            android:layout_width="2dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/lane_divider"
+            android:layerType="software" />
+
+        <!-- Player Vespa Scooter -->
+        <ImageView
+            android:id="@+id/playerCar"
+            android:layout_width="54dp"
+            android:layout_height="90dp"
+            android:contentDescription="@string/cd_scooter"
+            app:srcCompat="@drawable/ic_scooter" />
+
+    </FrameLayout>
+
+    <!-- Controls Area -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/controlsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layoutDirection="ltr"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLeft"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_marginEnd="8dp"
+            android:text="@string/btn_left"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="#0077B6"
+            app:cornerRadius="16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnRight"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:strokeColor="#90E0EF"
+            app:strokeWidth="2dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRight"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="8dp"
+            android:text="@string/btn_right"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="#0077B6"
+            app:cornerRadius="16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btnLeft"
+            app:layout_constraintTop_toTopOf="parent"
+            app:strokeColor="#90E0EF"
+            app:strokeWidth="2dp" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Thai Beach Scooter Drive</string>
+    <string name="btn_left">◄ LEFT (שמאל)</string>
+    <string name="btn_right">RIGHT (ימין) ►</string>
+    <string name="toast_collision">Crash into Palm Tree! (-1 Life)</string>
+    <string name="toast_game_reset">Out of lives! Resetting to 3 lives.</string>
+    <string name="cd_heart1">Heart 1</string>
+    <string name="cd_heart2">Heart 2</string>
+    <string name="cd_heart3">Heart 3</string>
+    <string name="cd_scooter">Pink Vespa Scooter</string>
+    <string name="cd_palm_obstacle">Palm Tree Obstacle</string>
+    <string name="cd_decor_palm">Background Palm Tree</string>
+    <string name="cd_umbrella">Beach Umbrella</string>
+    <string name="cd_seashell">Seashell</string>
+</resources>

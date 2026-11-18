@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="200dp"
+    android:viewportWidth="100"
+    android:viewportHeight="200">
+
+    <!-- Deep Blue Ocean -->
+    <path
+        android:fillColor="#0077B6"
+        android:pathData="M0,0 L50,0 L50,200 L0,200 Z" />
+
+    <!-- Turquoise Shallow Water -->
+    <path
+        android:fillColor="#00B4D8"
+        android:pathData="M35,0 L65,0 C60,50 70,100 62,150 C58,175 64,200 64,200 L35,200 Z" />
+
+    <!-- Light Aqua Shoreline -->
+    <path
+        android:fillColor="#48CAE4"
+        android:pathData="M55,0 L78,0 C72,50 82,100 74,150 C70,175 76,200 76,200 L55,200 Z" />
+
+    <!-- Waves -->
+    <path
+        android:fillColor="#90E0EF"
+        android:pathData="M15,15 C25,10 35,20 45,15 L45,17 C35,22 25,12 15,17 Z M10,75 C20,70 30,80 40,75 L40,77 C30,82 20,72 10,77 Z M18,140 C28,135 38,145 48,140 L48,142 C38,147 28,137 18,142 Z" />
+
+    <!-- White Shore Wave Foam -->
+    <path
+        android:fillColor="#E0F7FA"
+        android:pathData="M70,0 C74,25 68,50 76,75 C82,100 72,125 78,150 C82,175 74,200 74,200 L84,200 C84,200 90,175 85,150 C80,125 90,100 84,75 C78,50 82,25 80,0 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M74,0 C76,25 72,50 78,75 C83,100 75,125 80,150 C83,175 77,200 77,200 L81,200 C81,200 87,175 83,150 C78,125 86,100 81,75 C75,50 79,25 77,0 Z" />
+
+    <!-- Warm Sandy Beach -->
+    <path
+        android:fillColor="#F3E9DC"
+        android:pathData="M80,0 C82,25 78,50 83,75 C88,100 80,125 84,150 C87,175 81,200 81,200 L100,200 L100,0 Z" />
+    <path
+        android:fillColor="#E6C280"
+        android:pathData="M90,0 L100,0 L100,200 L90,200 Z" />
+</vector>

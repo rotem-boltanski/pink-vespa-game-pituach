@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="75dp"
+    android:viewportWidth="60"
+    android:viewportHeight="75">
+
+    <!-- Base Shadow -->
+    <path
+        android:fillColor="#30000000"
+        android:pathData="M4,64 L56,64 L56,73 L4,73 Z" />
+
+    <!-- Base -->
+    <path
+        android:fillColor="#B91C1C"
+        android:pathData="M6,62 L54,62 L54,70 L6,70 Z" />
+
+    <!-- Cone Body -->
+    <path
+        android:fillColor="#EA580C"
+        android:pathData="M12,62 L22,8 L38,8 L48,62 Z" />
+
+    <!-- White Stripe 1 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M15,50 L19,34 L41,34 L45,50 Z" />
+
+    <!-- White Stripe 2 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,26 L23,16 L37,16 L40,26 Z" />
+</vector>
