@@ -3,7 +3,8 @@
     <string name="btn_left">◄ LEFT (שמאל)</string>
     <string name="btn_right">RIGHT (ימין) ►</string>
     <string name="toast_collision">Crash into Palm Tree! (-1 Life)</string>
-    <string name="toast_game_reset">Out of lives! Resetting to 3 lives.</string>
+    <string name="toast_game_over">Game over! Score: %1$d</string>
+    <string name="toast_no_location">Scores will be saved without a location</string>
     <string name="cd_heart1">Heart 1</string>
     <string name="cd_heart2">Heart 2</string>
     <string name="cd_heart3">Heart 3</string>
@@ -12,4 +13,16 @@
     <string name="cd_decor_palm">Background Palm Tree</string>
     <string name="cd_umbrella">Beach Umbrella</string>
     <string name="cd_seashell">Seashell</string>
+    <string name="coins_format">%1$d</string>
+    <string name="distance_format">%1$d m</string>
+    <string name="menu_slow">Buttons – Slow</string>
+    <string name="menu_fast">Buttons – Fast</string>
+    <string name="menu_sensors">Sensors – Tilt</string>
+    <string name="menu_high_scores">High Scores</string>
+    <string name="no_scores">No scores yet. Go play!</string>
+    <string name="toast_score_without_location">This score was saved without a location</string>
+    <string name="rank_format">%1$d.</string>
+    <string name="score_format">%1$d points</string>
+    <string name="details_format">%1$d m · %2$d coins</string>
+    <string name="map_credit">© OpenStreetMap contributors</string>
 </resources>

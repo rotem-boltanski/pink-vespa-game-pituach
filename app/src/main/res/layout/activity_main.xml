@@ -12,19 +12,35 @@
     <!-- Top Bar: Beach Resort Card Header for Hearts -->
     <LinearLayout
         android:id="@+id/headerLayout"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
         android:layout_marginTop="12dp"
+        android:layout_marginEnd="12dp"
         android:background="@drawable/header_bg"
         android:gravity="center"
         android:orientation="horizontal"
-        android:paddingStart="24dp"
+        android:paddingStart="16dp"
         android:paddingTop="8dp"
-        android:paddingEnd="24dp"
+        android:paddingEnd="16dp"
         android:paddingBottom="8dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Coins counter -->
+        <TextView
+            android:id="@+id/txtCoins"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:drawablePadding="6dp"
+            android:gravity="center_vertical"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:drawableStartCompat="@drawable/ic_coin_small"
+            tools:text="12" />
 
         <ImageView
             android:id="@+id/heart1"
@@ -48,12 +64,24 @@
             android:layout_height="36dp"
             android:contentDescription="@string/cd_heart3"
             app:srcCompat="@drawable/heart" />
+
+        <!-- Odometer -->
+        <TextView
+            android:id="@+id/txtDistance"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="1250 m" />
     </LinearLayout>
 
     <!-- Prominent Sea & Beach Coastal Zone (Left Side) -->
     <FrameLayout
         android:id="@+id/seaBeachSection"
-        android:layout_width="84dp"
+        android:layout_width="48dp"
         android:layout_height="0dp"
         android:background="@drawable/bg_sea_beach"
         app:layout_constraintBottom_toTopOf="@id/controlsLayout"
@@ -128,58 +156,21 @@
             app:srcCompat="@drawable/ic_decor_palm" />
     </FrameLayout>
 
-    <!-- Playable Road Area (Center Coast Highway) -->
-    <FrameLayout
+    <!-- Playable road: MainActivity fills it with 5 columns of cells -->
+    <LinearLayout
         android:id="@+id/roadContainer"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="8dp"
-        android:layout_marginBottom="12dp"
         android:background="#22252A"
+        android:baselineAligned="false"
+        android:divider="@drawable/lane_divider"
+        android:orientation="horizontal"
+        android:showDividers="beginning|middle|end"
         app:layout_constraintBottom_toTopOf="@id/controlsLayout"
         app:layout_constraintEnd_toStartOf="@id/sandRight"
         app:layout_constraintStart_toEndOf="@id/seaBeachSection"
-        app:layout_constraintTop_toBottomOf="@id/headerLayout">
-
-        <!-- Road Border Yellow Line Left -->
-        <View
-            android:layout_width="4dp"
-            android:layout_height="match_parent"
-            android:layout_gravity="start"
-            android:background="#FFD166" />
-
-        <!-- Road Border Yellow Line Right -->
-        <View
-            android:layout_width="4dp"
-            android:layout_height="match_parent"
-            android:layout_gravity="end"
-            android:background="#FFD166" />
-
-        <!-- Lane Divider 1 -->
-        <View
-            android:id="@+id/laneDivider1"
-            android:layout_width="2dp"
-            android:layout_height="match_parent"
-            android:background="@drawable/lane_divider"
-            android:layerType="software" />
-
-        <!-- Lane Divider 2 -->
-        <View
-            android:id="@+id/laneDivider2"
-            android:layout_width="2dp"
-            android:layout_height="match_parent"
-            android:background="@drawable/lane_divider"
-            android:layerType="software" />
-
-        <!-- Player Vespa Scooter -->
-        <ImageView
-            android:id="@+id/playerCar"
-            android:layout_width="54dp"
-            android:layout_height="90dp"
-            android:contentDescription="@string/cd_scooter"
-            app:srcCompat="@drawable/ic_scooter" />
-
-    </FrameLayout>
+        app:layout_constraintTop_toBottomOf="@id/headerLayout" />
 
     <!-- Controls Area -->
     <androidx.constraintlayout.widget.ConstraintLayout

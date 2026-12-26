@@ -1,16 +1,13 @@
 package com.example.rotemboltpituach
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.os.VibrationEffect
-import android.os.VibratorManager
 import android.view.View
 import android.widget.Button
-import android.widget.FrameLayout
 import android.widget.ImageView
-import android.widget.Toast
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -18,32 +15,35 @@ import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : AppCompatActivity() {
 
-    private val gameLogic = GameLogic()
+    companion object {
+        const val EXTRA_MODE = "EXTRA_MODE"
+    }
 
-    private lateinit var roadContainer: FrameLayout
-    private lateinit var playerCarView: ImageView
-    private lateinit var heart1View: ImageView
-    private lateinit var heart2View: ImageView
-    private lateinit var heart3View: ImageView
+    private val gameLogic = GameLogic()
+    private lateinit var gameMode: GameMode
+    private var tickDelayMs = 0L
+    private var tiltDetector: TiltDetector? = null // only in sensors mode
+
+    private lateinit var roadContainer: LinearLayout
+    private lateinit var hearts: List<ImageView>
+    private lateinit var txtCoins: TextView
+    private lateinit var txtDistance: TextView
+    private lateinit var soundPlayer: SoundPlayer
     private lateinit var btnLeft: Button
     private lateinit var btnRight: Button
-    private lateinit var laneDivider1: View
-    private lateinit var laneDivider2: View
 
-    private val obstacleViews = mutableMapOf<Long, ImageView>()
+    // cellViews[row][lane] shows gameLogic.getCell(row, lane)
+    private lateinit var cellViews: List<List<ImageView>>
 
     private val handler = Handler(Looper.getMainLooper())
-    private var isGameRunning = false
-    private var spawnTickCounter = 0
 
-    // Frame rate (~60 FPS)
-    private val frameDelayMs = 16L
-
-    private val gameLoopRunnable = object : Runnable {
+    private val gameLoop = object : Runnable {
         override fun run() {
-            if (isGameRunning) {
-                tickGame()
-                handler.postDelayed(this, frameDelayMs)
+            gameLogic.tick()
+            handlePlayerCell()
+            render()
+            if (!gameLogic.isGameOver) {
+                handler.postDelayed(this, tickDelayMs)
             }
         }
     }
@@ -59,201 +59,158 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        initViews()
-        setupListeners()
-    }
-
-    private fun initViews() {
-        roadContainer = findViewById(R.id.roadContainer)
-        playerCarView = findViewById(R.id.playerCar)
-        heart1View = findViewById(R.id.heart1)
-        heart2View = findViewById(R.id.heart2)
-        heart3View = findViewById(R.id.heart3)
-        btnLeft = findViewById(R.id.btnLeft)
-        btnRight = findViewById(R.id.btnRight)
-        laneDivider1 = findViewById(R.id.laneDivider1)
-        laneDivider2 = findViewById(R.id.laneDivider2)
-
-        roadContainer.post {
-            setupRoadLayout()
-            updateCarPosition()
-        }
-    }
-
-    private fun setupListeners() {
-        btnLeft.setOnClickListener {
-            if (gameLogic.moveLeft()) {
-                updateCarPosition()
-            }
-        }
-
-        btnRight.setOnClickListener {
-            if (gameLogic.moveRight()) {
-                updateCarPosition()
-            }
-        }
-    }
-
-    private fun setupRoadLayout() {
-        val roadWidth = roadContainer.width.toFloat()
-        if (roadWidth <= 0f) return
-
-        val laneWidth = roadWidth / GameLogic.TOTAL_LANES
-        laneDivider1.x = laneWidth - (laneDivider1.width / 2f)
-        laneDivider2.x = (laneWidth * 2) - (laneDivider2.width / 2f)
-    }
-
-    private fun getLaneCenterX(lane: Int): Float {
-        val roadWidth = roadContainer.width.toFloat()
-        val laneWidth = roadWidth / GameLogic.TOTAL_LANES
-        return (lane * laneWidth) + (laneWidth / 2f)
-    }
-
-    private fun updateCarPosition() {
-        val roadWidth = roadContainer.width
-        val roadHeight = roadContainer.height
-        if (roadWidth <= 0 || roadHeight <= 0) return
-
-        val carWidth = playerCarView.width.takeIf { it > 0 } ?: dpToPx(54)
-        val carHeight = playerCarView.height.takeIf { it > 0 } ?: dpToPx(90)
-
-        playerCarView.x = getLaneCenterX(gameLogic.carLane) - (carWidth / 2f)
-        playerCarView.y = (roadHeight - carHeight - dpToPx(16)).toFloat()
-    }
-
-    private fun tickGame() {
-        val roadWidth = roadContainer.width
-        val roadHeight = roadContainer.height.toFloat()
-        if (roadWidth <= 0 || roadHeight <= 0f) return
-
-        // 1. Check if road layout dividers & car need initial positioning
-        if (laneDivider1.x == 0f) {
-            setupRoadLayout()
-            updateCarPosition()
-        }
-
-        val obstacleWidthPx = dpToPx(54)
-        val obstacleHeightPx = dpToPx(78)
-
-        // 2. Obstacle Spawning (~every 90 frames / 1.5 sec)
-        spawnTickCounter++
-        if (spawnTickCounter >= 90) {
-            spawnTickCounter = 0
-            val startY = -obstacleHeightPx.toFloat()
-            val newObs = gameLogic.spawnObstacle(startY)
-            createObstacleView(newObs, obstacleWidthPx, obstacleHeightPx)
-        }
-
-        // 3. Update Obstacle Positions
-        val speedPx = dpToPx(6).toFloat()
-        val removedObstacles = gameLogic.updateObstaclePositions(speedPx, roadHeight)
-        for (removed in removedObstacles) {
-            val view = obstacleViews.remove(removed.id)
-            if (view != null) {
-                roadContainer.removeView(view)
-            }
-        }
-
-        // Update remaining obstacle Views on screen
-        for (obs in gameLogic.activeObstacles) {
-            obstacleViews[obs.id]?.y = obs.y
-        }
-
-        // 4. Collision Detection
-        val carTop = playerCarView.y
-        val carBottom = carTop + playerCarView.height
-
-        val collidedObstacle = gameLogic.checkCollision(
-            carTop = carTop,
-            carBottom = carBottom,
-            obstacleHeight = obstacleHeightPx.toFloat(),
-        )
-
-        if (collidedObstacle != null) {
-            handleCollision()
-        }
-    }
-
-    private fun createObstacleView(obs: ObstacleData, widthPx: Int, heightPx: Int) {
-        val obsView = ImageView(this).apply {
-            setImageResource(R.drawable.ic_palm_tree)
-            layoutParams = FrameLayout.LayoutParams(widthPx, heightPx)
-            x = getLaneCenterX(obs.lane) - (widthPx / 2f)
-            y = obs.y
-            contentDescription = getString(R.string.cd_palm_obstacle)
-        }
-        roadContainer.addView(obsView)
-        obstacleViews[obs.id] = obsView
-    }
-
-    private fun handleCollision() {
-        triggerVibration()
-
-        val remainingLives = gameLogic.deductLife()
-        updateHeartsUI(remainingLives)
-
-        if (remainingLives > 0) {
-            Toast.makeText(this, getString(R.string.toast_collision), Toast.LENGTH_SHORT).show()
-        } else {
-            Toast.makeText(this, getString(R.string.toast_game_reset), Toast.LENGTH_SHORT).show()
-            resetGameLivesAndClearObstacles()
-        }
-    }
-
-    private fun updateHeartsUI(lives: Int) {
-        heart1View.visibility = if (lives >= 1) View.VISIBLE else View.INVISIBLE
-        heart2View.visibility = if (lives >= 2) View.VISIBLE else View.INVISIBLE
-        heart3View.visibility = if (lives >= 3) View.VISIBLE else View.INVISIBLE
-    }
-
-    private fun resetGameLivesAndClearObstacles() {
-        gameLogic.resetLives()
-        updateHeartsUI(gameLogic.lives)
-
-        // Clear all obstacles from screen & logic
-        for ((_, view) in obstacleViews) {
-            roadContainer.removeView(view)
-        }
-        obstacleViews.clear()
-        gameLogic.clearObstacles()
-        spawnTickCounter = 0
-    }
-
-    @SuppressLint("MissingPermission")
-    private fun triggerVibration() {
-        try {
-            val vibratorManager = getSystemService(VibratorManager::class.java)
-            val vibrator = vibratorManager.defaultVibrator
-            vibrator.vibrate(VibrationEffect.createOneShot(150L, VibrationEffect.DEFAULT_AMPLITUDE))
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-
-    private fun dpToPx(dp: Int): Int {
-        return (dp * resources.displayMetrics.density).toInt()
+        gameMode = GameMode.valueOf(intent.getStringExtra(EXTRA_MODE) ?: GameMode.BUTTONS_SLOW.name)
+        tickDelayMs = gameMode.tickDelayMs
+        soundPlayer = SoundPlayer(this)
+        findViews()
+        buildRoad()
+        setupControls()
+        render()
     }
 
     override fun onResume() {
         super.onResume()
-        startGameLoop()
+        handler.postDelayed(gameLoop, tickDelayMs)
+        tiltDetector?.start()
     }
 
     override fun onPause() {
         super.onPause()
-        stopGameLoop()
+        handler.removeCallbacks(gameLoop)
+        tiltDetector?.stop()
     }
 
-    private fun startGameLoop() {
-        if (!isGameRunning) {
-            isGameRunning = true
-            handler.removeCallbacks(gameLoopRunnable)
-            handler.post(gameLoopRunnable)
+    override fun onDestroy() {
+        super.onDestroy()
+        soundPlayer.release()
+    }
+
+    private fun findViews() {
+        txtCoins = findViewById(R.id.txtCoins)
+        txtDistance = findViewById(R.id.txtDistance)
+        roadContainer = findViewById(R.id.roadContainer)
+        hearts = listOf(findViewById(R.id.heart1), findViewById(R.id.heart2), findViewById(R.id.heart3))
+        btnLeft = findViewById(R.id.btnLeft)
+        btnRight = findViewById(R.id.btnRight)
+    }
+
+    /** Creates one vertical column per lane, each holding one ImageView per row. */
+    private fun buildRoad() {
+        val columns = List(GameLogic.LANES) { createColumn() }
+
+        cellViews = List(GameLogic.ROWS) {
+            List(GameLogic.LANES) { lane ->
+                val cell = ImageView(this)
+                val params = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
+                columns[lane].addView(cell, params)
+                cell
+            }
         }
     }
 
-    private fun stopGameLoop() {
-        isGameRunning = false
-        handler.removeCallbacks(gameLoopRunnable)
+    private fun createColumn(): LinearLayout {
+        val column = LinearLayout(this)
+        column.orientation = LinearLayout.VERTICAL
+        val params = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
+        roadContainer.addView(column, params)
+        return column
+    }
+
+    private fun setupControls() {
+        if (gameMode == GameMode.SENSORS) {
+            findViewById<View>(R.id.controlsLayout).visibility = View.GONE
+            initTiltDetector()
+        } else {
+            btnLeft.setOnClickListener { movePlayerLeft() }
+            btnRight.setOnClickListener { movePlayerRight() }
+        }
+    }
+
+    private fun initTiltDetector() {
+        tiltDetector = TiltDetector(this, object : Callback_Tilt {
+            override fun tiltLeft() = movePlayerLeft()
+
+            override fun tiltRight() = movePlayerRight()
+
+            override fun speedChanged(tickDelayMs: Long) {
+                this@MainActivity.tickDelayMs = tickDelayMs
+            }
+        })
+    }
+
+    private fun movePlayerLeft() {
+        gameLogic.moveLeft()
+        onPlayerMoved()
+    }
+
+    private fun movePlayerRight() {
+        gameLogic.moveRight()
+        onPlayerMoved()
+    }
+
+    private fun onPlayerMoved() {
+        if (gameLogic.isGameOver) return
+        handlePlayerCell()
+        render()
+    }
+
+    private fun handlePlayerCell() {
+        when (gameLogic.consumePlayerCell()) {
+            CellType.PALM -> handleCrash()
+            CellType.COIN -> gameLogic.addCoin()
+            CellType.EMPTY -> Unit
+        }
+    }
+
+    private fun handleCrash() {
+        soundPlayer.playCrash()
+        SignalManager.getInstance().vibrate()
+        gameLogic.loseLife()
+        if (gameLogic.isGameOver) {
+            SignalManager.getInstance().toast(getString(R.string.toast_game_over, gameLogic.score))
+            saveScore()
+            finish() // closes this screen and returns to the menu
+        } else {
+            SignalManager.getInstance().toast(getString(R.string.toast_collision))
+        }
+    }
+
+    private fun saveScore() {
+        val location = LocationHelper.getLastKnownLocation(this)
+        HighScoresManager.addScore(
+            HighScore(
+                score = gameLogic.score,
+                distance = gameLogic.distance,
+                coins = gameLogic.coins,
+                lat = location?.latitude,
+                lon = location?.longitude
+            )
+        )
+    }
+
+    /** Draws the current state of GameLogic. The only function that changes what is on the road. */
+    private fun render() {
+        for (row in 0 until GameLogic.ROWS) {
+            for (lane in 0 until GameLogic.LANES) {
+                val isPlayer = row == GameLogic.PLAYER_ROW && lane == gameLogic.carLane
+                val image = if (isPlayer) {
+                    R.drawable.ic_scooter
+                } else {
+                    when (gameLogic.getCell(row, lane)) {
+                        CellType.PALM -> R.drawable.ic_palm_tree
+                        CellType.COIN -> R.drawable.ic_coin
+                        CellType.EMPTY -> 0 // 0 = no image
+                    }
+                }
+                cellViews[row][lane].setImageResource(image)
+            }
+        }
+
+        txtCoins.text = getString(R.string.coins_format, gameLogic.coins)
+        txtDistance.text = getString(R.string.distance_format, gameLogic.distance)
+
+        hearts.forEachIndexed { index, heart ->
+            heart.visibility = if (index < gameLogic.lives) View.VISIBLE else View.INVISIBLE
+        }
     }
 }
